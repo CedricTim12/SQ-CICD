@@ -26,4 +26,4 @@ sonarqube:
     name: sonarsource/sonar-scanner-cli:latest
   script: 
     - echo "Exécution de l'analyse via SonarQube"
-    - sonar-scanner -Dsonar.host.url=http://sonarqube:9000 -Dsonar.login=$SONAR_TOKEN 
+    - sonar-scanner -X -Dsonar.host.url=http://sonarqube:9000 -Dsonar.login=$SONAR_TOKEN 
