@@ -1,0 +1,29 @@
+build:
+  stage: build
+  image: maven:3.9.9-eclipse-temurin-23-alpine
+  script:
+    - echo "Compilation du projet..."
+    - mvn compile
+  artifacts:
+    paths:
+      - target/  # Sauvegarde les fichiers compilés
+    expire_in: 1h
+
+test:
+  stage: test
+  image: maven:3.9.9-eclipse-temurin-23-alpine
+  script:
+    - echo "Exécution des tests avec JaCoCo..."
+    - mvn test jacoco:report
+  artifacts:
+    paths:
+      - target/site/jacoco/  # Sauvegarde le rapport JaCoCo
+    expire_in: 1h
+
+sonarqube:
+  stage: .post
+  image: 
+    name: sonarsource/sonar-scanner-cli:latest
+  script: 
+    - echo "Exécution de l'analyse via SonarQube"
+    - sonar-scanner -Dsonar.host.url=http://sonarqube:9000 -Dsonar.login=$SONAR_TOKEN
